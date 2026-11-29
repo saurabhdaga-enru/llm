@@ -48,3 +48,28 @@ for sr in r.iterShapeRecords():
     print(f'{n:20s} rings={len(rings)} len={len(d)} capital_inside={inside}')
 json.dump(out,open('states_svg.json','w'))
 print(len(out))
+
+# ---- whole-India map (all states + UTs) ----
+allr=[]
+for sr in shapefile.Reader(G).iterShapeRecords():
+    sh=sr.shape; pts=sh.points; parts=list(sh.parts)+[len(pts)]
+    allr.append((sr.record[0],[pts[parts[i]:parts[i+1]] for i in range(len(parts)-1)]))
+k=math.cos(math.radians(22))
+xs=[p[0]*k for _,rs in allr for rg in rs for p in rg]; ys=[-p[1] for _,rs in allr for rg in rs for p in rg]
+x0,y0=min(xs),min(ys); s=500/max(max(xs)-x0,max(ys)-y0)
+paths=[]
+for n,rs in allr:
+    d=''
+    big=max(abs(area(rg)) for rg in rs)
+    for rg in rs:
+        q=[((p[0]*k-x0)*s,(-p[1]-y0)*s) for p in rg]
+        a=abs(area(q))
+        if a<0.6 and n not in ('Lakshadweep','Andaman & Nicobar'): continue
+        if a<0.05: continue
+        q=dp(q,0.5)
+        if len(q)<3: continue
+        d+='M'+' L'.join(f'{a:.1f} {b:.1f}' for a,b in q)+'Z'
+    paths.append({'n':n,'d':d})
+W=(max(xs)-x0)*s; H=(max(ys)-y0)*s
+json.dump({'w':round(W,1),'h':round(H,1),'paths':paths},open('india_svg.json','w'))
+print('india',round(W),round(H),sum(len(p['d']) for p in paths))

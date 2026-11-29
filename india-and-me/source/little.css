@@ -1,0 +1,126 @@
+
+/* ===== Little Explorers (2-6)
+   Layout: picture-book spread. Each state's landscape bleeds across the top; activities sit on soft paper below.
+   Ink #2b2d42 · sky gradient · per-state accent (--ac) and tint (--bg) · Baloo 2 display, Andika reading text ===== */
+.lt { --ink: #2b2d42; --paper: color-mix(in srgb, var(--bg) 35%, #fff); --soft: color-mix(in srgb, var(--bg) 85%, #fff);
+      background: var(--paper); padding: 12mm; gap: 5mm; }
+.lt .lbl { display: block; font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 10.5pt; letter-spacing: .08em;
+           text-transform: uppercase; color: var(--ac); line-height: 1.1; }
+
+/* --- state page --- */
+.st { padding: 0; gap: 0; }
+.hero { position: relative; height: 100mm; flex: none; background: linear-gradient(#A9DCF7, #DDF3FD 60%, #F2FAFE); overflow: hidden; }
+.sky { position: absolute; top: 9mm; left: 12mm; right: 12mm; z-index: 2; }
+.sky h1 { margin: 0; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 40pt; line-height: .95; color: var(--ink);
+          text-wrap: balance; text-shadow: 0 .8mm 0 #fff; }
+.sky .theme { margin: 1.5mm 0 0; font-family: "Andika", sans-serif; font-weight: 700; font-size: 13pt; color: var(--ink); opacity: .8; }
+.sky .theme::before { content: ""; display: inline-block; width: 7mm; height: 1.2mm; border-radius: 1mm; background: var(--ac); vertical-align: middle; margin-right: 2mm; }
+.hero svg.scene { position: absolute; left: 0; bottom: 0; width: 100%; height: 70mm; }
+.hero .wave { position: absolute; left: 0; right: 0; bottom: -.2mm; width: 100%; height: 7mm; }
+
+.paper { flex: 1; display: flex; flex-direction: column; gap: 5mm; padding: 2mm 12mm 12mm; min-height: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.pair figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2mm; }
+.blob { width: 100%; height: 66mm; display: flex; align-items: center; justify-content: center; background: var(--soft); }
+.b1 { border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; }
+.b2 { border-radius: 58% 42% 55% 45% / 45% 58% 42% 55%; }
+svg.lt-art { width: 84%; height: 86%; display: block; }
+svg.lt-art.outline * { stroke-width: 2.4px !important; }
+.pair figcaption { text-align: center; font-family: "Andika", sans-serif; font-weight: 700; font-size: 13pt; line-height: 1.2; }
+
+.capital { display: flex; align-items: center; gap: 6mm; background: #fff; border-radius: 7mm; padding: 4mm 6mm; }
+.capleft { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2.5mm; }
+.hint { margin: 0; font-family: "Andika", sans-serif; font-size: 11.5pt; }
+.tiles { display: flex; flex-wrap: wrap; gap: 1.4mm; }
+.tiles span { flex: none; width: var(--u); height: var(--u); border-radius: 1.6mm; background: var(--soft); display: inline-flex;
+              align-items: center; justify-content: center; font-family: "Andika", sans-serif; font-weight: 700; font-size: calc(var(--u) * .62); }
+.slots { display: flex; flex-wrap: wrap; gap: 1.4mm; row-gap: 2.5mm; }
+.slots b { flex: none; width: var(--u); border-bottom: .6mm solid var(--ink); text-align: center; font-family: "Andika", sans-serif;
+           font-size: calc(var(--u) * .68); line-height: 1.25; min-height: calc(var(--u) * .95); }
+.capmap { width: 36mm; flex: none; display: flex; flex-direction: column; align-items: center; }
+.capmap svg.shape { width: 36mm; height: 34mm; }
+.mapnote { font-size: 7.5pt; text-align: center; line-height: 1.15; opacity: .75; }
+
+.facts { flex: 1; min-height: 0; display: flex; align-items: center; gap: 3mm; }
+svg.lt-m { width: 34mm; height: 43mm; flex: none; }
+.bubble2 { position: relative; flex: 1; background: var(--soft); border-radius: 8mm; padding: 4mm 6mm; align-self: center; }
+.bubble2::before { content: ""; position: absolute; left: -4.5mm; bottom: 8mm; border: 3mm solid transparent; border-right: 5mm solid var(--soft); }
+.ft { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 14pt; color: var(--ac); margin-bottom: 1mm; }
+.bubble2 ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1.6mm; }
+.bubble2 li { position: relative; padding-left: 5mm; font-family: "Andika", sans-serif; font-size: 13.5pt; line-height: 1.3; }
+.bubble2 li::before { content: ""; position: absolute; left: 0; top: 2mm; width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--ac); }
+
+/* --- other pages share the same language: soft shapes, no outlines --- */
+.lt .card { background: #fff; border-radius: 7mm; padding: 5mm 6mm; position: relative; }
+.lt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4mm; }
+.lt-head h1 { margin: 0; font-family: "Baloo 2", sans-serif; font-size: 34pt; font-weight: 800; line-height: 1; color: var(--ink); }
+.lt-head .theme { font-family: "Andika", sans-serif; font-weight: 700; font-size: 12.5pt; color: var(--ac); }
+.lt .nm { text-align: center; font-family: "Andika", sans-serif; font-weight: 700; font-size: 13pt; line-height: 1.15; }
+.lt .sub { text-align: center; font-size: 10pt; opacity: .75; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; flex: none; }
+.row2.short > .card { min-height: 40mm; }
+
+.lt .hello { display: grid; grid-template-columns: 70mm 1fr; grid-template-rows: auto 1fr; gap: 6mm; height: 100%; }
+.lt .h-bub { background: #fff; border: 0; border-radius: 10mm; padding: 7mm; align-self: center; }
+.lt .h-bub h2 { margin: 0; font-family: "Baloo 2", sans-serif; font-size: 30pt; color: var(--ac); }
+.lt .h-bub p { font-family: "Andika", sans-serif; font-size: 14pt; }
+.lt .h-body { background: #fff; border: 0; box-shadow: none; border-radius: 10mm; font-family: "Andika", sans-serif; font-size: 15pt; }
+.lt .h-body h3 { font-family: "Baloo 2", sans-serif; color: var(--ac); }
+.howto { list-style: none; padding: 0; } .howto li { display: flex; gap: 3mm; align-items: center; margin-bottom: 3mm; }
+.howto span { font-size: 18pt; width: 10mm; text-align: center; }
+.grownup { font-size: 11.5pt; background: var(--soft); border-radius: 5mm; padding: 4mm 5mm; margin-top: 6mm; }
+
+.mapcard { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+svg.india { width: 100%; height: 100%; }
+.big-p { font-family: "Andika", sans-serif; font-size: 13pt; line-height: 1.4; margin: 1.5mm 0; }
+.writeline { border-bottom: .6mm dashed var(--ink); height: 11mm; }
+.flagcard { flex: none; } .flagcard .flag { width: 96mm; height: 64mm; }
+.lt .flagwrap { display: flex; justify-content: center; margin: 2mm 0; }
+.symgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; flex: 1; }
+.symgrid .sym { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+svg.sym-art { width: 40mm; height: 32mm; }
+.hgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 3mm; }
+.hb { border-radius: 7mm 7mm 7mm 1.5mm; padding: 3mm 5mm; background: var(--soft); }
+.hw { font-family: "Baloo 2", sans-serif; font-size: 21pt; font-weight: 800; line-height: 1.1; } .hl { font-family: "Andika", sans-serif; font-size: 11pt; opacity: .8; }
+.selfie { flex: 1; display: flex; flex-direction: column; }
+.selfie-in { display: flex; gap: 6mm; flex: 1; align-items: center; }
+.frame { width: 62mm; height: 62mm; border: .7mm dashed var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11pt; opacity: .6; text-align: center; }
+.selfie-r { flex: 1; }
+.akcard { flex: 1; font-size: 11.5pt; padding: 4mm 8mm; }
+.akhead, .ak { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; padding: .7mm 0; border-bottom: .3mm solid var(--soft); }
+.akhead { font-weight: 800; color: var(--ac); }
+
+/* short hero for India / intro pages */
+.hero.shorthero { height: 76mm; }
+.hero.shorthero svg.scene { height: 42mm; }
+.hero.shorthero .sky h1 { font-size: 34pt; }
+.st .paper .card { box-shadow: 0 1mm 4mm rgba(43,45,66,.06); }
+.howto .dot { width: 3mm !important; height: 3mm; border-radius: 50%; background: var(--ac); flex: none; margin: 0 2mm; }
+.lt .hello { grid-template-columns: 52mm 1fr; height: auto; flex: 1; }
+.lt .hello .big { width: 50mm; height: 62mm; }
+
+/* cover */
+.cv2 { background: linear-gradient(#9FD8F6, #DDF3FD 55%, #FFF6E6); position: relative; }
+.cv-sky { position: absolute; top: 22mm; left: 0; right: 0; text-align: center; }
+.cv-ttl { font-family: "Baloo 2", sans-serif; font-weight: 800; line-height: .85; display: flex; justify-content: center; align-items: baseline; gap: 4mm; }
+.cv-ttl .i { font-size: 84pt; color: #F28C28; text-shadow: 0 1.6mm 0 #fff; }
+.cv-ttl .a { font-size: 54pt; color: var(--ink); }
+.cv-ttl .m { font-size: 84pt; color: #138808; text-shadow: 0 1.6mm 0 #fff; }
+.cv-s { margin: 4mm 0 0; font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 24pt; color: var(--ink); }
+.cv-age2 { margin: 0; font-family: "Andika", sans-serif; font-weight: 700; font-size: 14pt; color: var(--ink); opacity: .75; }
+.cv-bird { position: absolute; top: 98mm; left: 50%; transform: translateX(-50%) rotate(-4deg); }
+.cv-bird .big { width: 72mm; height: 90mm; }
+.cv-land { position: absolute; left: 0; right: 0; bottom: 30mm; height: 105mm; }
+.cv-land svg.scene { width: 100%; height: 100%; }
+.cv-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 30mm; background: #FFF6E6; display: flex; align-items: center; justify-content: center;
+           font-family: "Andika", sans-serif; font-weight: 700; font-size: 14pt; color: var(--ink); padding: 0 20mm; text-align: center; }
+
+/* shared end pages, restyled */
+.lt { --ac: #E07A2F; }
+.lt .pp { box-shadow: none; border-radius: 6mm; }
+.lt .ppst { color: var(--ac); }
+.lt .cert { border: 0; background: #fff; border-radius: 10mm; }
+.lt .cert-in { border: .7mm dashed #F28C28; }
+.lt .bcard { box-shadow: none; border-radius: 10mm; }
+.lt .series div { border-radius: 7mm; }
+.lt h1.sec { font-family: "Baloo 2", sans-serif; }

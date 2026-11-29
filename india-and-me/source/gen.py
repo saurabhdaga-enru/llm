@@ -45,7 +45,7 @@ def mitthu(cls="mascot", wave=False):
 <path d="M56 16 Q60 4 66 14 Q70 8 72 18" fill="none" stroke="#1d6b3f" stroke-width="2.5" stroke-linecap="round"/>
 </svg>'''
 
-RED_PANDA = '''<svg class="{cls}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="#fff" stroke="#000" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+RED_PANDA = '''<svg class="{cls}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="#fff" stroke="#2b2d42" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
 <path d="M40 44 Q56 46 60 34 Q62 24 56 20 Q58 30 50 34 Q44 37 38 36"/>
 <path d="M55.5 21.5 l-3 5 M58.6 26 l-5 3.5 M58.5 32 l-6 1 M55 38 l-5 -2"/>
 <path d="M14 40 Q14 30 26 30 L40 30 Q46 31 46 40 L46 54 Q46 57 43 57 L41 57 L40 48 L36 48 L35 57 L32 57 Q30 52 30 47 L22 47 L21 57 L18 57 Q15 52 14 47 Z"/>
@@ -189,7 +189,7 @@ def certificate(n, level):
 def backpage(n):
     return page(f'''<div class="back"><div class="cv-title small"><span class="t1">India</span><span class="amp">&amp;</span><span class="t2">Me</span></div>
 <p class="center big">Three books, one big adventure:</p>
-<div class="series"><div><b>Little Explorers</b><br>Ages 2–5</div><div><b>Junior Explorers</b><br>Ages 5–8</div><div><b>Super Explorers</b><br>Ages 8–12</div></div>
+<div class="series"><div><b>Little Explorers</b><br>Ages 2–6</div><div><b>Junior Explorers</b><br>Ages 5–8</div><div><b>Super Explorers</b><br>Ages 8–12</div></div>
 <div class="back-m">{mitthu("big", wave=True)}</div>
 <p class="center">Phir milenge, dost! See you again soon!</p>
 <p class="credits">Illustrations include emoji artwork from Google Noto Emoji (Apache License 2.0) and Microsoft Fluent Emoji (MIT License). Mascot “Mitthu”, custom bird drawings and all text are original. State outlines are simplified from <i>India boundaries</i> by DataMeet India (CC BY 4.0), github.com/datameet/maps.<br>State facts are given for children and simplified; state symbols as officially listed by each state.</p>
