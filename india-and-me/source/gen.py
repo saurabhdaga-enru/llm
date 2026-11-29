@@ -1,6 +1,26 @@
 import random, html, sys
 from data import S, PALETTE
 from icons import line, color
+import json
+from birds import CUSTOM
+SHAPES = json.load(open(__file__.replace("gen.py", "states_svg.json")))
+BIRD = {"Andhra Pradesh": "parrot", "Arunachal Pradesh": "hornbill", "Assam": "duck", "Bihar": "bird", "Chhattisgarh": "black-bird",
+        "Goa": "bird", "Gujarat": "flamingo", "Haryana": "francolin", "Himachal Pradesh": "tragopan", "Jharkhand": "black-bird",
+        "Karnataka": "bird", "Kerala": "hornbill", "Madhya Pradesh": "flycatcher", "Maharashtra": "dove", "Manipur": "pheasant-long",
+        "Meghalaya": "black-bird", "Mizoram": "pheasant-long", "Nagaland": "tragopan", "Odisha": "bird", "Punjab": "eagle",
+        "Rajasthan": "bustard", "Sikkim": "blood-pheasant", "Tamil Nadu": "dove", "Telangana": "bird", "Tripura": "dove",
+        "Uttar Pradesh": "crane", "Uttarakhand": "monal", "West Bengal": "kingfisher"}
+
+def bird_art(s, cls):
+    b = BIRD[s["name"]]
+    return CUSTOM[b](cls) if b in CUSTOM else color(b, cls + " outline")
+
+def shape_art(s):
+    m = SHAPES[s["name"]]
+    return (f'<svg class="shape" viewBox="-6 -6 212 212" xmlns="http://www.w3.org/2000/svg">'
+            f'<path d="{m["d"]}" fill="#fff" stroke="#2b2d42" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'
+            f'<circle cx="{m["cx"]}" cy="{m["cy"]}" r="7" fill="#fff" stroke="#e63946" stroke-width="3"/>'
+            f'<circle cx="{m["cx"]}" cy="{m["cy"]}" r="3.2" fill="#e63946"/></svg>')
 
 E = html.escape
 
@@ -172,24 +192,19 @@ def backpage(n):
 <div class="series"><div><b>Little Explorers</b><br>Ages 2–5</div><div><b>Junior Explorers</b><br>Ages 5–8</div><div><b>Super Explorers</b><br>Ages 8–12</div></div>
 <div class="back-m">{mitthu("big", wave=True)}</div>
 <p class="center">Phir milenge, dost! See you again soon!</p>
-<p class="credits">Illustrations include emoji artwork from Google Noto Emoji (Apache License 2.0) and Microsoft Fluent Emoji (MIT License). Mascot “Mitthu” and all text are original.<br>State facts are given for children and simplified; state symbols as officially listed by each state.</p>
+<p class="credits">Illustrations include emoji artwork from Google Noto Emoji (Apache License 2.0) and Microsoft Fluent Emoji (MIT License). Mascot “Mitthu”, custom bird drawings and all text are original. State outlines are simplified from <i>India boundaries</i> by DataMeet India (CC BY 4.0), github.com/datameet/maps.<br>State facts are given for children and simplified; state symbols as officially listed by each state.</p>
 </div>{pnum(n)}''', "#E9F7EF")
 
 # ---------- state pages per age ----------
 def page_a(s, i, n):  # 2-5
     bg = PALETTE[i % len(PALETTE)]
-    k = 2 + (i * 7) % 4  # 2..5
-    L = s["name"][0]
-    trace = f'''<svg class="trace" viewBox="0 0 260 120"><text x="10" y="100" class="tr big">{L}{L.lower()}</text>
-<text x="140" y="100" class="tr">{L}</text><text x="200" y="100" class="tr">{L.lower()}</text></svg>'''
-    cnt = ''.join(color(s["count"], "cnt") for _ in range(k))
-    nums = ''.join(f'<span class="num">{d}</span>' for d in range(1, 6))
+    cap_note = " (it sits just outside the state)" if s["cap"] == "Chandigarh" else ""
     return page(f'''
 <div class="hdr"><div class="badge">{color(s["hero"], "bic")}</div><h1>{E(s["name"])}</h1></div>
 <div class="a-main"><div class="colorme">{art_line(s["hero"], "big-line")}<div class="cap">Colour the <b>{E(s["hero_label"].lower())}</b>!</div></div></div>
 <div class="a-row">
- <div class="panel"><div class="ptitle">✏️ Trace the letter</div>{trace}<div class="small">{E(s["name"])} starts with <b>{L}</b></div></div>
- <div class="panel"><div class="ptitle">🔢 Count the {E(s["count_label"])}</div><div class="cnts">{cnt}</div><div class="nums">{nums}</div><div class="small">Circle the right number!</div></div>
+ <div class="panel"><div class="ptitle">🐦 Colour the state bird</div>{bird_art(s, "bird-line")}<div class="cap"><b>{E(s["bird"])}</b></div></div>
+ <div class="panel"><div class="ptitle">🗺️ The shape of {E(s["name"])}</div>{shape_art(s)}<div class="cap"><span class="dotkey"></span> Capital: <b>{E(s["cap"])}</b>{cap_note}</div></div>
 </div>
 {bubble(E(s["tiny"]))}{pnum(n)}''', bg, "state a")
 
@@ -201,8 +216,8 @@ def page_b(s, i, n):  # 5-8
 <div class="b-grid">
  <div class="panel scr"><div class="ptitle">🧩 Unscramble the capital city</div><div class="letters">{scramble_html(s["cap"], s["name"])}</div><div class="blanks">{blanks(s["cap"])}</div></div>
  <div class="panel ani"><div class="ptitle">🎨 Colour the state animal</div>{art_line(animal, "mid-line")}<div class="cap"><b>{E(s["animal"])}</b></div></div>
- <div class="panel food"><div class="ptitle">🍽️ Yummy! Draw it on the plate</div><div class="plate"><div class="plate-in"></div></div><div class="cap">People here love <b>{E(s["food"])}</b>.</div></div>
- <div class="panel fest"><div class="ptitle">🎉 Big festival</div><div class="festname">{E(s["fest"])}</div><div class="ptitle">💃 Famous dance</div><div class="festname">{E(s["dance"])}</div><div class="ptitle">🗺️ Must-see place</div><div class="festname">{E(s["sight"])}</div></div>
+ <div class="panel ani"><div class="ptitle">🐦 Colour the state bird</div>{bird_art(s, "mid-line")}<div class="cap"><b>{E(s["bird"])}</b></div></div>
+ <div class="panel fest"><div class="ptitle">😋 Yummy food</div><div class="festname">{E(s["food"])}</div><div class="ptitle">🎉 Big festival</div><div class="festname">{E(s["fest"])}</div><div class="ptitle">💃 Famous dance</div><div class="festname">{E(s["dance"])}</div><div class="ptitle">🗺️ Must-see place</div><div class="festname">{E(s["sight"])}</div></div>
 </div>
 {bubble("<b>Did you know?</b> " + E(s["fact"]), "wide")}{pnum(n)}''', bg, "state b")
 
@@ -259,10 +274,10 @@ def doc(pages, title):
 
 def build():
     # Book A: 2-5
-    P = [cover("India & Me", "Little Explorers · Colour, Trace & Count", "2–5", "#F4A259"), belongs(2),
-         hello(3, "On every page you can colour, trace a letter and count things.",
-               ["Colour the big picture with your crayons.", "Trace the letter with your finger, then with a pencil.",
-                "Count the pictures and circle the number.", "Ask a grown-up to read what Mitthu says!"])]
+    P = [cover("India & Me", "Little Explorers · Colour &amp; Discover", "2–5", "#F4A259"), belongs(2),
+         hello(3, "On every page you can colour animals and birds, and see the shape of each state.",
+               ["Colour the big picture with your crayons.", "Colour the state bird.",
+                "Find the dot on the state’s shape — that’s the capital city!", "Ask a grown-up to read what Mitthu says!"])]
     for i, s in enumerate(S): P.append(page_a(s, i, len(P) + 1))
     P += [india_page(len(P) + 1, "a"), passport(len(P) + 2), certificate(len(P) + 3, "LITTLE EXPLORER"), backpage(len(P) + 4)]
     open("book_a.html", "w").write(doc(P, "India & Me — Little Explorers (2–5)"))
@@ -271,7 +286,7 @@ def build():
     P = [cover("India & Me", "Junior Explorers · Puzzles, Colouring & Fun Facts", "5–8", "#3BB273"), belongs(2),
          hello(3, "Unscramble the capital cities, colour the state animals and learn about food and festivals.",
                ["Unscramble the jumbled letters to find each state’s capital city.", "Colour the state animal.",
-                "Draw the famous food on the plate.", "Read Mitthu’s fun fact and colour a star in your passport!",
+                "Colour the state bird and read about the food, festival and dance.", "Read Mitthu’s fun fact and colour a star in your passport!",
                 "Stuck? Answers are at the back of the book."])]
     for i, s in enumerate(S): P.append(page_b(s, i, len(P) + 1))
     P += [india_page(len(P) + 1, "b"), capitals_list(len(P) + 2), answers_b(len(P) + 3), passport(len(P) + 4),

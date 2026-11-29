@@ -30,7 +30,7 @@ svg.ic { width: 1em; height: 1em; }
 .state.a .hdr h1 { font-size: 34pt; }
 .a-main { flex: 1; min-height: 0; display: flex; }
 .colorme { flex: 1; background: #fff; border-radius: 8mm; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6mm; box-shadow: 0 1.2mm 0 rgba(0,0,0,.12); }
-.big-line { width: 125mm; height: 105mm; }
+.big-line { width: 100mm; height: 78mm; }
 .colorme .cap { font-size: 18pt; }
 .a-row { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
 .trace { width: 100%; height: 34mm; }
@@ -154,3 +154,11 @@ table.ws td.h { background: #ffd166; }
 svg.outline * { fill: #fff !important; stroke: #2b2d42 !important; stroke-width: 2.4px !important; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 1 !important; }
 .big-line.outline * { stroke-width: 3.2px !important; }
 .mid-line.outline * { stroke-width: 2.6px !important; }
+
+.a-row .panel { display: flex; flex-direction: column; align-items: center; }
+.a-row .ptitle { align-self: flex-start; }
+.bird-line { width: 74mm; height: 66mm; }
+.shape { width: 74mm; height: 66mm; }
+.a-row .cap { font-size: 12.5pt; margin-top: 1mm; line-height: 1.2; }
+.dotkey { display: inline-block; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: #e63946; box-shadow: 0 0 0 .7mm #fff, 0 0 0 1.3mm #e63946; margin-right: 1mm; vertical-align: middle; }
+svg.custom { display: block; margin: 2mm auto 0; }

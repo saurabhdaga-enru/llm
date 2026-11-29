@@ -40,7 +40,7 @@ st(name="Assam", cap="Dispur", lang="Assamese", animal="One-horned rhinoceros", 
 
 st(name="Bihar", cap="Patna", lang="Hindi (also Bhojpuri, Maithili, Magahi)", animal="Gaur (Indian bison)", animal_icon="bison",
    bird="House sparrow", dance="Jat-Jatin", food="Litti chokha", fest="Chhath Puja",
-   sight="Mahabodhi Temple, Bodh Gaya", hero="bird", hero_label="Sparrow", count="sun", count_label="suns",
+   sight="Mahabodhi Temple, Bodh Gaya", hero="sun", hero_label="Chhath sun", count="sun", count_label="suns",
    tiny="In Bihar, people pray to the Sun during Chhath Puja!",
    fact="Nalanda in Bihar was one of the oldest universities in the world — students came from far-away lands to study here!",
    history="Long ago, Patna was called Pataliputra, the capital of the mighty Mauryan Empire. Emperor Ashoka ruled from here. The Buddha found enlightenment under a Bodhi tree at Bodh Gaya, and the ancient Nalanda university had a library with thousands of books.",
