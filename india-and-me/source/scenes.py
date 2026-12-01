@@ -2,7 +2,7 @@
 plus Noto emoji rendered as outlines."""
 from icons import _no
 
-ST = 'stroke="#3b3355" stroke-opacity=".45" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"'
+ST = 'stroke="#6B4A33" stroke-opacity=".45" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"'
 
 def emo(name, x, y, s):
     ic = _no['icons'][name]; w = ic.get('width', _no.get('width', 128)); h = ic.get('height', _no.get('height', 128))

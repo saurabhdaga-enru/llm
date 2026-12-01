@@ -124,3 +124,34 @@ svg.sym-art { width: 40mm; height: 32mm; }
 .lt .bcard { box-shadow: none; border-radius: 10mm; }
 .lt .series div { border-radius: 7mm; }
 .lt h1.sec { font-family: "Baloo 2", sans-serif; }
+
+/* ===== warm & cosy pass: brown ink, golden-hour sky, cream paper with a little grain ===== */
+.lt { --ink: #4A3426; --paper: color-mix(in srgb, var(--bg) 30%, #FFF8EC); --soft: color-mix(in srgb, var(--bg) 80%, #FFF8EC); --card: #FFFCF6; color: var(--ink); }
+.lt::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .07; z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .12 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.hero { background: linear-gradient(#FFD3A8, #FFE6C9 50%, #FFF4E4); }
+.cv2 { background: linear-gradient(#FFC89A, #FFE4C4 50%, #FFF4E4); }
+.cv-foot { background: #FFF4E4; }
+.capital, .lt .card, .lt .h-bub, .lt .h-body, .lt .pp, .lt .cert, .lt .bcard, .lt .series div { background: var(--card); }
+.sky h1, .lt-head h1 { color: var(--ink); text-shadow: 0 .8mm 0 #FFF6EA; }
+.sky .theme, .pair figcaption, .hint, .cv-s, .cv-age2, .cv-foot { color: var(--ink); }
+.lt svg.outline *, .lt svg.custom g, .lt svg.shape path, .lt svg.india g { stroke: var(--ink) !important; }
+.slots b { border-bottom-color: var(--ink); }
+.writeline, .frame { border-color: var(--ink); }
+.bubble2 { border-radius: 9mm; }
+.play { margin-top: 2.4mm; padding: 2mm 4mm; background: var(--card); border-radius: 6mm; font-family: "Andika", sans-serif; font-size: 13pt; line-height: 1.3; }
+.play b { font-family: "Baloo 2", sans-serif; color: var(--ac); font-size: 13.5pt; margin-right: 1mm; }
+.cv-ttl .i { color: #E07A2F; } .cv-ttl .m { color: #2F8A3B; }
+.cv-ttl .i, .cv-ttl .m { text-shadow: 0 1.6mm 0 #FFF6EA; }
+/* fit the longer facts */
+.hero:not(.shorthero) { height: 92mm; }
+.hero:not(.shorthero) svg.scene { height: 64mm; }
+.blob { height: 54mm; }
+.paper { gap: 4mm; }
+.pair figcaption { font-size: 12pt; }
+.capital { padding: 3mm 6mm; }
+.capmap svg.shape { height: 28mm; }
+.bubble2 { padding: 3.5mm 5mm; }
+.bubble2 li { font-size: 12.5pt; line-height: 1.28; }
+.play { font-size: 12.5pt; margin-top: 2mm; }
+svg.lt-m { width: 28mm; height: 36mm; }
